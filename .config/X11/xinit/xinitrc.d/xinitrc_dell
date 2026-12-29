@@ -21,7 +21,8 @@ DISPLAY_DPI=96
 
 if [ "$(xrandr --listproviders | awk '/Provider 0/ {print $NF}')" = "name:NVIDIA-0" ]; then
 	DISPLAY_NAME=eDP-1-1
-	xrandr --setprovideroutputsource modesetting NVIDIA-0
+	# The nvidia-mode file /etc/X11/xinit/xinitrc.d/90-nvidia-mode.sh executes
+    # xrandr --setprovideroutputsource modesetting NVIDIA-0 and xrandr --auto
 fi
 
 xrandr --dpi "$DISPLAY_DPI" --output "$DISPLAY_NAME" --auto --primary
